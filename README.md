@@ -73,7 +73,7 @@ git push origin main:release
 
 | `data-app` | `--c` |
 | --- | --- |
-| `mesh` | `#7EE0B5` |
+| `mesh` | `#D6CAB8` |
 | `savorly` | `#FFD27A` |
 | `morse` | `#A5BDFF` |
 | `mixer` | `#FFA173` |
@@ -85,7 +85,7 @@ git push origin main:release
 
 **Hero blocks.** Each block is a link to its card, positioned with `--x`, `--y` and `--r` (rotation), with `--side` for its edge and `--i` for its place in the drop-in order. Mixer's block is Flick on the icon's dark background, because the repo's Mixer icon is only 160 px.
 
-**Card marks.** Each card's large cream shape is the app's own mark, drawn from SVG symbols in the page sprite (`#mark-mesh`, `#mark-savorly`, `#mark-morse`, `#mark-incant`). Mixer's is Flick as a CSS mask.
+**Card marks.** Each card's large cream shape is the app's own mark, drawn from SVG symbols in the page sprite (`#mark-mesh`, `#mark-savorly`, `#mark-morse`, `#mark-incant`). Mixer's is Flick as a CSS mask. Mesh's mark comes from `packages-website/static/logo-icon-black.svg` in the mesh-lang repository. Its path appears twice, in `#mark-mesh` and in `assets/img/apps/mesh-icon.svg`, so change both together. The mark's `aspect-ratio: 100 / 80.81` matches the symbol's `viewBox`. Both Mesh rules size one dimension from it.
 
 **Motion.** Blocks drop in and float once, the group tilts toward the pointer, the squiggle and step arrows draw in, and sections fade up as they scroll in. All automatic motion ends within 5 seconds (WCAG 2.2.2), so the hero needs no pause control. Keep it that way. An inline script in each page's `<head>` sets `.has-motion` on `<html>` before the first paint, only when motion is welcome, and every motion rule hangs off it. `site.js` keeps the class in step if the preference changes.
 
