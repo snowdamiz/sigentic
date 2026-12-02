@@ -18,7 +18,7 @@
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
-[data-app="mesh"] { --c: #7ee0b5; }
+[data-app="mesh"] { --c: #d6cab8; }
 [data-app="savorly"] { --c: #ffd27a; }
 [data-app="morse"] { --c: #a5bdff; }
 [data-app="mixer"] { --c: #ffa173; }
@@ -100,7 +100,7 @@ a { color: inherit; }
   background:
     radial-gradient(circle at 30% 35%, #c6b8ff, transparent 55%),
     radial-gradient(circle at 74% 30%, #ffd27a, transparent 50%),
-    radial-gradient(circle at 52% 78%, #7ee0b5, transparent 58%);
+    radial-gradient(circle at 52% 78%, #d6cab8, transparent 58%);
 }
 .block {
   position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 31%; aspect-ratio: 1;
@@ -166,7 +166,7 @@ a { color: inherit; }
 
 .app-mark { position: absolute; z-index: 0; color: var(--shape); fill: currentColor; transition: transform .6s var(--ease); }
 .app:hover .app-mark { transform: rotate(-4deg) scale(1.04); }
-[data-app="mesh"] .app-mark { right: 6%; top: 50%; width: auto; height: 84%; aspect-ratio: 1; translate: 0 -50%; }
+[data-app="mesh"] .app-mark { right: 6%; top: 50%; width: auto; height: 70%; aspect-ratio: 100 / 80.81; translate: 0 -50%; }
 [data-app="savorly"] .app-mark { right: -3%; bottom: 2%; width: 42%; height: auto; aspect-ratio: 1; }
 [data-app="morse"] .app-mark { right: 6%; bottom: 3%; width: 32%; height: auto; aspect-ratio: 1; }
 [data-app="incant"] .app-mark { right: -8%; bottom: -16%; width: 64%; height: auto; aspect-ratio: 1; }
@@ -283,7 +283,7 @@ a { color: inherit; }
   .app { min-height: 240px; }
   .app-big .app-copy { max-width: 62%; }
   .app .app-copy, .app:not(.app-big) .app-copy { max-width: 72%; }
-  [data-app="mesh"] .app-mark { top: auto; right: -12%; bottom: -14%; height: 58%; translate: 0 0; }
+  [data-app="mesh"] .app-mark { top: auto; right: -8%; bottom: 0; width: 64%; height: auto; translate: 0 12%; }
   .foot-links { gap: 10px 22px; }
 }
 
