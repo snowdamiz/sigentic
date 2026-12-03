@@ -33,10 +33,10 @@ Then open http://localhost:4321. The server turns caching off and serves `404.ht
 ## Before you launch
 
 1. **Domain and email.** `sigenticlabs.com` and `hello@sigenticlabs.com` appear in canonical URLs, Open Graph tags, the sitemap and every contact link. Change them with one find and replace.
-2. **Work cards.** Each project is one `<article class="app" id="…" data-app="…">` in `index.html`. A card holds a status pill, the name, one sentence and one link, plus the app's own mark as a large cream shape. `data-app` selects the card's colour from the table at the top of `site.css`. The first card (`app-big`) is Mesh. It spans four of the six grid columns, and the full width below 1180 px. When something ships, update its pill (`pill-live` for usable, `pill-dev` for prototypes) and add a line to Lately.
+2. **Work cards.** Each project is one `<article class="app" id="…" data-app="…">` in `index.html`. A card holds a status pill, the name, one sentence and one link, plus the app's own mark as a large cream shape. `data-app` selects the card's colour from the table at the top of `site.css`. The first card (`app-big`) is Mesh. It spans four of the six grid columns, its neighbor spans two, and the remaining cards span three each. Below 1180 px the grid switches to two equal columns so every row stays paired. When something ships, update its pill (`pill-live` for usable, `pill-dev` for prototypes) and add a line to Lately.
 3. **Lately.** Each entry is a milestone you can point to in the product's own repository: a release, a tag or a commit. Put its exact date, in New York time, in `datetime` and its month in the text, and keep the list newest first.
 4. **Legal and operations pages.** These are templates, **not legal advice**. Have an attorney review them. `terms.html` section 9 names the State of New York and Kings County as the governing law and venue, so confirm both.
-   - `privacy.html` covers this site, morseapp.io (including the Morse waitlist), meshlang.dev, the Incant site, and email. It points to Savorly's own policy. Publish a full Morse privacy policy before Morse's public release. Publish one for Mixer's hosted release service before it launches.
+   - `privacy.html` covers this site, morseapp.io (including the Morse waitlist), meshlang.dev, dipper.rip, the Incant site, and email. It points to Savorly's own policy. Publish a full Morse privacy policy before Morse's public release. Publish privacy policies for dipper's hosted service and Mixer's hosted release service before they launch.
    - `terms.html` covers the same sites, plus product licenses, pre-release software and copyright (DMCA) notices.
    - `support.html` is the **Support URL** for App Store Connect and Google Play listings. It links each product's help, privacy and account-deletion pages.
    - `security.html` and `/.well-known/security.txt` set out the vulnerability disclosure policy. `security.txt` has an `Expires` date (2027-10-20), so update it before then.
@@ -76,6 +76,7 @@ git push origin main:release
 | `mesh` | `#D6CAB8` |
 | `savorly` | `#FFD27A` |
 | `morse` | `#A5BDFF` |
+| `dipper` | `#F49EA2` |
 | `mixer` | `#FFA173` |
 | `incant` | `#C6B8FF` |
 
@@ -85,7 +86,7 @@ git push origin main:release
 
 **Hero blocks.** Each block is a link to its card, positioned with `--x`, `--y` and `--r` (rotation), with `--side` for its edge and `--i` for its place in the drop-in order. Mixer's block is Flick on the icon's dark background, because the repo's Mixer icon is only 160 px.
 
-**Card marks.** Each card's large cream shape is the app's own mark, drawn from SVG symbols in the page sprite (`#mark-mesh`, `#mark-savorly`, `#mark-morse`, `#mark-incant`). Mixer's is Flick as a CSS mask. Mesh's mark comes from `packages-website/static/logo-icon-black.svg` in the mesh-lang repository. Its path appears twice, in `#mark-mesh` and in `assets/img/apps/mesh-icon.svg`, so change both together. The mark's `aspect-ratio: 100 / 80.81` matches the symbol's `viewBox`. Both Mesh rules size one dimension from it.
+**Card marks.** Each card's large cream shape is the app's own mark, drawn from SVG symbols in the page sprite (`#mark-mesh`, `#mark-savorly`, `#mark-morse`, `#mark-dipper`, `#mark-incant`). Mixer's is Flick as a CSS mask. Mesh's mark comes from `packages-website/static/logo-icon-black.svg` in the mesh-lang repository. Its path appears twice, in `#mark-mesh` and in `assets/img/apps/mesh-icon.svg`, so change both together. The mark's `aspect-ratio: 100 / 80.81` matches the symbol's `viewBox`. Both Mesh rules size one dimension from it. dipper's mark comes from `web/design/public/brand/icon.svg` in the bind repository. Its path appears twice, in `#mark-dipper` and in `assets/img/apps/dipper-icon.svg`, so change both together. The mark's `aspect-ratio: 50 / 42` matches the symbol's `viewBox`.
 
 **Motion.** Blocks drop in and float once, the group tilts toward the pointer, the squiggle and step arrows draw in, and sections fade up as they scroll in. All automatic motion ends within 5 seconds (WCAG 2.2.2), so the hero needs no pause control. Keep it that way. An inline script in each page's `<head>` sets `.has-motion` on `<html>` before the first paint, only when motion is welcome, and every motion rule hangs off it. `site.js` keeps the class in step if the preference changes.
 
