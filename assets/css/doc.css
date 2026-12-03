@@ -52,6 +52,6 @@
   .doc-toc { position: static; max-height: none; }
 }
 @media (max-width: 720px) {
-  .lost-apps { gap: 8px; }
-  .lost-apps img { width: 48px; height: 48px; border-radius: 13px; }
+  .lost-apps { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .lost-apps img { width: 44px; height: 44px; border-radius: 12px; }
 }
